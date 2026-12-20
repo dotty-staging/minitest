@@ -21,5 +21,5 @@ import org.portablescala.reflect.annotation.EnableReflectiveInstantiation
 
 @EnableReflectiveInstantiation
 trait AbstractTestSuite {
-  def properties: Properties[_]
+  def properties: Properties[?]
 }

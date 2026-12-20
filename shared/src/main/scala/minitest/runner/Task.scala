@@ -49,7 +49,7 @@ final class Task(task: TaskDef, cl: ClassLoader) extends BaseTask {
     }
   }
 
-  def report(name: String, r: Result[_], loggers: Array[Logger]): Unit = {
+  def report(name: String, r: Result[?], loggers: Array[Logger]): Unit = {
     for (logger <- loggers) {
       logger.info(r.formatted(name, logger.ansiCodesSupported()))
     }
