@@ -33,7 +33,7 @@ trait SimpleTestSuite extends AbstractTestSuite with Asserts {
       propertiesSeq = propertiesSeq :+ TestSpec.async[Unit](name, _ => f)
     }
 
-  lazy val properties: Properties[_] =
+  lazy val properties: Properties[?] =
     synchronized {
       if (!isInitialized) isInitialized = true
       Properties[Unit](() => (), _ => Void.UnitRef, () => (), () => (), propertiesSeq)
